@@ -16,7 +16,7 @@ export default function Footer({
   isAdmin: boolean;
 }) {
   return (
-    <footer id="contact" className="mt-8 rounded-t-[40px] bg-surface-container-high px-5 pt-24 pb-16 md:px-8 md:pt-28">
+    <footer id="contact" className="mt-4 rounded-t-[40px] bg-surface-container-high px-5 pt-14 pb-12 md:px-8 md:pt-20">
       <div className="mx-auto max-w-[1160px]">
         <div className="flex flex-wrap items-start justify-between gap-10">
           <div className="max-w-[560px]">

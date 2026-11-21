@@ -23,7 +23,7 @@ export default function OperatingAreas({
   isAdmin: boolean;
 }) {
   return (
-    <section className="border-y border-border-subtle bg-surface py-20 md:py-28">
+    <section className="border-y border-border-subtle bg-surface py-12 md:py-16">
       <div className="mx-auto max-w-[1160px] px-5 md:px-8">
         <EditableText
           value={intro.kicker}

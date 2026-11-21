@@ -142,13 +142,14 @@ export default function Hero({
               {isAdmin && <PhotoUploader hasPhoto={!!hero.photoUrl} />}
 
               {/* Caption bar */}
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-background/80 px-3.5 py-2.5 backdrop-blur-sm">
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 bg-background/80 px-3.5 py-2.5 backdrop-blur-sm">
                 <EditableText
-                  value={hero.captionLine}
+                  /* non-breaking space before each "·" so a line never starts with the dot */
+                  value={isAdmin ? hero.captionLine : hero.captionLine.replace(/ · /g, "\u00A0· ")}
                   path="hero.captionLine"
                   isAdmin={isAdmin}
                   as="span"
-                  className="text-[12px] font-medium text-text-muted"
+                  className="min-w-[11rem] flex-1 text-[12px] font-medium text-text-muted"
                 />
                 <EditableText
                   value={hero.captionBadge}

@@ -75,7 +75,7 @@ export const seedContent: SiteContent = {
     },
   ],
   operatingAreasIntro: {
-    kicker: "Where I operate",
+    kicker: "Focus areas",
     heading: "Where I operate.",
     description:
       "At the point where product decisions, operating complexity and commercial outcomes meet.",

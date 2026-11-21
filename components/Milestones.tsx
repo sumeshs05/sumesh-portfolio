@@ -144,7 +144,7 @@ export default function Milestones({
   const [first, second, ...rest] = milestones;
 
   return (
-    <section id="impact" className="mx-auto max-w-[1160px] px-5 pt-12 pb-20 md:px-8 md:pt-16 md:pb-28">
+    <section id="impact" className="mx-auto max-w-[1160px] px-5 pt-8 pb-12 md:px-8 md:pt-10 md:pb-16">
       <EditableText
         value={intro.kicker}
         path="milestonesIntro.kicker"

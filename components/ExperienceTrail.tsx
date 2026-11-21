@@ -15,7 +15,7 @@ export default function ExperienceTrail({
   isAdmin: boolean;
 }) {
   return (
-    <section id="experience" className="mx-auto max-w-[860px] px-5 py-20 md:px-8 md:py-28">
+    <section id="experience" className="mx-auto max-w-[860px] px-5 py-12 md:px-8 md:py-16">
       <EditableText
         value={intro.kicker}
         path="experienceIntro.kicker"

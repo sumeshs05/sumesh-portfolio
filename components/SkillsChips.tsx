@@ -17,7 +17,7 @@ export default function SkillsChips({
   isAdmin: boolean;
 }) {
   return (
-    <section className="mx-auto max-w-[1160px] px-5 py-20 md:px-8 md:py-28">
+    <section className="mx-auto max-w-[1160px] px-5 py-12 md:px-8 md:py-16">
       <EditableText
         value={intro.kicker}
         path="skillsIntro.kicker"

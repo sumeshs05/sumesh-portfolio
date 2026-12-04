@@ -129,4 +129,6 @@ export type SiteContent = {
   };
   resumeUrl: string;
   seededSlugs?: string[];
+  /** Ids of one-off content updates already applied (see lib/content.ts). */
+  appliedUpdates?: string[];
 };

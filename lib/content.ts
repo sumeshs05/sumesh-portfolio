@@ -86,6 +86,48 @@ function caseStudiesWithAppended(content: SiteContent) {
   return [...existing, ...additions];
 }
 
+/** One-off update (Dec 2026): Airtribe "AI First — Product Management"
+ * certificate earned on 4 Dec 2026, plus the skills taught in the course.
+ * - The certificate is switched from "Expected …" to completed only while its
+ *   meta still starts with "Expected", so a manual edit is never overwritten.
+ * - Skills are appended once; the update id is then recorded in
+ *   `appliedUpdates`, so deleting a skill later is respected. */
+const UPDATE_AIRTRIBE = "airtribe-2026-12";
+const AIRTRIBE_CORE_SKILLS = [
+  "Product Strategy & Strategic Thinking",
+  "Problem Discovery, Market & User Research",
+  "Problem Framing & Prioritization",
+  "UX & Design Collaboration",
+  "Analytics & Metrics",
+  "Product Launch, Growth & Monetization",
+  "System Design",
+];
+const AIRTRIBE_AI_SKILLS = [
+  "LLMs, RAGs & AI Foundations",
+  "Vibe Coding for PMs",
+  "Agentic AI & AI Systems in Production",
+];
+
+function applyAirtribeCert<T extends { id: string; meta: string }>(item: T): T {
+  if (item.id === "cert-airtribe" && /^\s*expected/i.test(item.meta)) {
+    return { ...item, meta: "Completed · 4 Dec 2026" };
+  }
+  return item;
+}
+
+function appendOnce(
+  list: string[],
+  additions: string[],
+  applied: boolean,
+  replace?: [string, string]
+): string[] {
+  if (applied) return list;
+  let out = list;
+  if (replace) out = out.map((x) => (x === replace[0] ? replace[1] : x));
+  const have = new Set(out.map((x) => x.toLowerCase()));
+  return [...out, ...additions.filter((a) => !have.has(a.toLowerCase()))];
+}
+
 /**
  * Reads the full site content document.
  * Uses Upstash Redis when configured (production), otherwise falls back
@@ -129,7 +171,7 @@ function withDefaults(content: SiteContent): SiteContent {
       seedContent.certifications,
       { tagline: "" },
       "id"
-    ),
+    ).map(applyAirtribeCert),
     caseStudiesIntro: { ...seedContent.caseStudiesIntro, ...content.caseStudiesIntro },
     caseStudies: withItemDefaults(
       caseStudiesWithAppended(content),
@@ -141,7 +183,18 @@ function withDefaults(content: SiteContent): SiteContent {
       new Set([...(content.seededSlugs ?? []), ...APPENDED_CASE_STUDY_SLUGS])
     ),
     skillsIntro: { ...seedContent.skillsIntro, ...content.skillsIntro },
-    aiSkills: content.aiSkills ?? seedContent.aiSkills,
+    skills: appendOnce(
+      content.skills ?? seedContent.skills,
+      AIRTRIBE_CORE_SKILLS,
+      (content.appliedUpdates ?? []).includes(UPDATE_AIRTRIBE),
+      ["Effective Communication", "Effective Communication as a PM"]
+    ),
+    aiSkills: appendOnce(
+      content.aiSkills ?? seedContent.aiSkills,
+      AIRTRIBE_AI_SKILLS,
+      (content.appliedUpdates ?? []).includes(UPDATE_AIRTRIBE)
+    ),
+    appliedUpdates: Array.from(new Set([...(content.appliedUpdates ?? []), UPDATE_AIRTRIBE])),
     aiTools: content.aiTools ?? seedContent.aiTools,
   };
 }

@@ -59,7 +59,7 @@ export default function Certifications({
                   isAdmin={isAdmin}
                   as="span"
                   className={`text-[12.5px] font-semibold ${
-                    c.meta.trim().toLowerCase() === "completed" ? "text-tertiary" : "text-primary"
+                    c.meta.trim().toLowerCase().startsWith("completed") ? "text-tertiary" : "text-primary"
                   }`}
                 />
               </div>

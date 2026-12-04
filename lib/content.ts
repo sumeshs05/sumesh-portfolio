@@ -133,6 +133,27 @@ function ensureAirtribeCard(
   return out;
 }
 
+/** One-off update (Dec 2026): the "Operator" redesign. Replaces the old
+ * default hero/contact copy with the new, shorter wording, but only while a
+ * field still holds the exact old default. Anything customised is untouched.
+ * The update id is then recorded in `appliedUpdates`. */
+const UPDATE_OPERATOR = "operator-redesign-2026-12";
+const OLD_HEADLINE = "Turning ambiguous problems into shipped roadmaps.";
+const OLD_INTRO_START = "I'm Sumesh — a General Manager in Product Management";
+const OLD_CONTACT_HEADING = "Let's build something worth shipping.";
+const OLD_CONTACT_BODY_START = "Open to Senior Product / Program Manager roles";
+
+function applyOperatorCopy(content: SiteContent): Pick<SiteContent, "hero" | "contact"> {
+  const hero = { ...seedContent.hero, ...content.hero };
+  const contact = { ...seedContent.contact, ...content.contact };
+  if ((content.appliedUpdates ?? []).includes(UPDATE_OPERATOR)) return { hero, contact };
+  if (hero.headline === OLD_HEADLINE) hero.headline = seedContent.hero.headline;
+  if (hero.intro.startsWith(OLD_INTRO_START)) hero.intro = seedContent.hero.intro;
+  if (contact.heading === OLD_CONTACT_HEADING) contact.heading = seedContent.contact.heading;
+  if (contact.body.startsWith(OLD_CONTACT_BODY_START)) contact.body = seedContent.contact.body;
+  return { hero, contact };
+}
+
 function appendOnce(
   list: string[],
   additions: string[],
@@ -158,8 +179,8 @@ function withDefaults(content: SiteContent): SiteContent {
   return {
     ...content,
     nav: { ...seedContent.nav, ...content.nav },
-    hero: { ...seedContent.hero, ...content.hero },
-    contact: { ...seedContent.contact, ...content.contact },
+    ...applyOperatorCopy(content),
+    snapshot: content.snapshot ?? seedContent.snapshot,
     milestonesIntro: { ...seedContent.milestonesIntro, ...content.milestonesIntro },
     milestones: withItemDefaults(content.milestones, seedContent.milestones, {
       tags: [] as string[],
@@ -172,13 +193,18 @@ function withDefaults(content: SiteContent): SiteContent {
     operatingAreas: withItemDefaults(content.operatingAreas, seedContent.operatingAreas, {
       tags: [] as string[],
     }),
-    customerSuccess: { ...seedContent.customerSuccess, ...content.customerSuccess },
+    customerSuccess: {
+      ...seedContent.customerSuccess,
+      ...content.customerSuccess,
+      summary: content.customerSuccess?.summary ?? seedContent.customerSuccess.summary,
+      quick: content.customerSuccess?.quick ?? seedContent.customerSuccess.quick,
+    },
     philosophyIntro: { ...seedContent.philosophyIntro, ...content.philosophyIntro },
     experienceIntro: { ...seedContent.experienceIntro, ...content.experienceIntro },
     experience: withItemDefaults(
       content.experience,
       seedContent.experience,
-      { tags: [] as string[], location: "" },
+      { tags: [] as string[], location: "", summary: "", badge: "", metric: "" },
       "id"
     ).map(applyPromotion),
     projectsIntro: { ...seedContent.projectsIntro, ...content.projectsIntro },
@@ -197,7 +223,7 @@ function withDefaults(content: SiteContent): SiteContent {
     caseStudies: withItemDefaults(
       caseStudiesWithAppended(content),
       seedContent.caseStudies,
-      { domain: "", documents: [] },
+      { domain: "", documents: [], navLabel: "", problem: "", bet: "", result: "" },
       "slug"
     ),
     seededSlugs: Array.from(
@@ -215,7 +241,7 @@ function withDefaults(content: SiteContent): SiteContent {
       AIRTRIBE_AI_SKILLS,
       (content.appliedUpdates ?? []).includes(UPDATE_AIRTRIBE)
     ),
-    appliedUpdates: Array.from(new Set([...(content.appliedUpdates ?? []), UPDATE_AIRTRIBE, UPDATE_AIRTRIBE_CARD])),
+    appliedUpdates: Array.from(new Set([...(content.appliedUpdates ?? []), UPDATE_AIRTRIBE, UPDATE_AIRTRIBE_CARD, UPDATE_OPERATOR])),
     aiTools: content.aiTools ?? seedContent.aiTools,
   };
 }

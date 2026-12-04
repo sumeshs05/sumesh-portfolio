@@ -23,6 +23,9 @@ export type ExperienceItem = {
   bullets: string[];
   tags: string[]; // shown only on the current-role card
   location: string; // shown only on the current-role card
+  summary: string; // one-line summary shown in the journey stepper
+  badge: string; // short "core unlock" label, e.g. "SCALE + MONETIZATION"
+  metric: string; // one-line proof point shown beside the summary
 };
 
 export type Project = { title: string; description: string; category: string };
@@ -62,6 +65,10 @@ export type CaseStudy = {
   output: string;
   note: string;
   sections: CaseStudySection[];
+  navLabel: string; // short label for the cartridge picker
+  problem: string; // "The bottleneck" one-liner
+  bet: string; // "The bet" one-liner
+  result: string; // headline outcome chip
 };
 
 export type SectionIntro = {
@@ -80,7 +87,11 @@ export type CustomerSuccess = {
   pillars: CSPillar[];
   strengths: CSStrength[];
   tags: string[];
+  summary: string; // one-line framing shown in the compact view
+  quick: CSStrength[]; // four short cards shown in the compact view
 };
+
+export type SnapshotFact = { label: string; value: string };
 
 export type NavBrand = { name: string; subtitle: string };
 
@@ -96,8 +107,10 @@ export type SiteContent = {
     captionLine: string;
     captionBadge: string;
     tags: string[];
+    introRecruiter: string; // lead line shown in the 30-second recruiter view
   };
   stats: Stat[];
+  snapshot: SnapshotFact[];
   milestonesIntro: SectionIntro;
   milestones: Milestone[];
   operatingAreasIntro: SectionIntro;
@@ -126,6 +139,8 @@ export type SiteContent = {
     email: string;
     linkedin: string;
     location: string;
+    playerOne: string; // "P1 · YOU?" card text on the closing card
+    playerTwo: SnapshotFact[]; // "P2" proof rows on the closing card
   };
   resumeUrl: string;
   seededSlugs?: string[];

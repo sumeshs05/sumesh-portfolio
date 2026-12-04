@@ -7,9 +7,11 @@ export const seedContent: SiteContent = {
   },
   hero: {
     eyebrow: "Open to advisory & select roles",
-    headline: "Turning ambiguous problems into shipped roadmaps.",
+    headline: "Scale. Monetize. Ship.",
     intro:
-      "I'm Sumesh — a General Manager in Product Management with 12 years building consumer products at scale, including 7+ years and counting at Swiggy. I instrument the funnel, prioritize with data, and partner across Product, Design, Engineering, Data and Ops to ship things people actually use.",
+      "12 years across consumer technology, operations and business, including 7+ years at Swiggy leading complex programs across Food, Instamart, Dineout, Genie and Scenes.",
+    introRecruiter:
+      "General Manager, Product Management at Swiggy. Twelve years in consumer products at scale, now AI-first. The essentials are below.",
     ctaPrimaryLabel: "See my work",
     ctaSecondaryLabel: "Download résumé",
     photoUrl: null,
@@ -21,6 +23,14 @@ export const seedContent: SiteContent = {
     { value: "12 yrs", label: "Product & delivery craft" },
     { value: "7+ yrs", label: "Continuous run at Swiggy" },
     { value: "5", label: "Business lines merchandised" },
+  ],
+  snapshot: [
+    { label: "Role", value: "General Manager, Product Management · Swiggy" },
+    { label: "Experience", value: "12 years, 7+ at Swiggy" },
+    { label: "Scope", value: "5 business lines" },
+    { label: "Proof", value: "Widget reach 10x → 100x" },
+    { label: "Newest", value: "AI First PM · Airtribe (Dec 2026)" },
+    { label: "Location", value: "Bengaluru · open to select roles" },
   ],
   milestonesIntro: {
     kicker: "Track record",
@@ -107,6 +117,13 @@ export const seedContent: SiteContent = {
     },
   ],
   customerSuccess: {
+    "summary": "Internal stakeholders are my clients. Business impact is the measure, not ticket closure.",
+    "quick": [
+      { "title": "Stay close", "description": "Single point of contact for Product, Design, Ops and Finance across five business lines." },
+      { "title": "Deliver", "description": "Cadences, reviews and retros run end to end; risks flagged early." },
+      { "title": "Expand revenue", "description": "Performance signals → CPC/CPV models → documented ROI." },
+      { "title": "Collaborate", "description": "Daily rhythm across Product, Design, Engineering, Data, Finance and Ops." },
+    ],
     "title": "Customer Success",
     "description": "Drive client success and satisfaction with the stakeholder, delivery and ROI discipline I run daily at Swiggy — internal stakeholders as the clients, outcomes as the measure.",
     "pillars": [
@@ -210,6 +227,9 @@ export const seedContent: SiteContent = {
   experience: [
     {
       id: "exp-swiggy",
+      summary: "Owned end-to-end PI planning and on-app merchandising across 5 business lines, scaling widget reach and launching CPC/CPV monetization models.",
+      badge: "SCALE + MONETIZATION",
+      metric: "5 business lines · CPC / CPV",
       role: "General Manager, Product Management",
       company: "Swiggy Limited",
       location: "Bangalore, India",
@@ -231,6 +251,9 @@ export const seedContent: SiteContent = {
     },
     {
       id: "exp-amazon-compliance",
+      summary: "Managed regulatory risk and catalog compliance workflows at marketplace scale.",
+      badge: "RISK & OPS",
+      metric: "Marketplace compliance",
       role: "Sr. Compliance Analyst — Dangerous Goods",
       company: "Amazon",
       tag: "Amazon",
@@ -242,6 +265,9 @@ export const seedContent: SiteContent = {
     },
     {
       id: "exp-jsw",
+      summary: "Analyzed supply chain demand signals and commercial market opportunities.",
+      badge: "SUPPLY CHAIN",
+      metric: "Commercial strategy",
       role: "Market Analyst (BD) — Supply Chain Management",
       company: "JSW Steel",
       tag: "JSW Steel",
@@ -253,6 +279,9 @@ export const seedContent: SiteContent = {
     },
     {
       id: "exp-alansari",
+      summary: "Drove enterprise client acquisition and commercial partnerships across the UAE.",
+      badge: "CLIENT GROWTH",
+      metric: "UAE enterprise BD",
       role: "Business Development Executive — Client Acquisition",
       company: "Al Ansari Exchange, Dubai, UAE",
       tag: "Al Ansari",
@@ -264,6 +293,9 @@ export const seedContent: SiteContent = {
     },
     {
       id: "exp-amazon-qa",
+      summary: "Built operational quality benchmarks and defect-reduction feedback loops.",
+      badge: "QA RIGOR",
+      metric: "Operational quality",
       role: "Quality Assurance Specialist",
       company: "Amazon",
       tag: "Amazon",
@@ -275,6 +307,9 @@ export const seedContent: SiteContent = {
     },
     {
       id: "exp-ambiquant",
+      summary: "Led client scoping and techno-commercial solutioning.",
+      badge: "SOLUTIONING",
+      metric: "B2B scoping",
       role: "Sr. BDM, Techno-Commercial",
       company: "AmbiQuant IT Solutions India Pvt Ltd",
       tag: "AmbiQuant",
@@ -286,6 +321,9 @@ export const seedContent: SiteContent = {
     },
     {
       id: "exp-ibm",
+      summary: "Managed financial reconciliation and reporting rigor.",
+      badge: "FINANCE",
+      metric: "P&L fundamentals",
       role: "Finance & Accounts Associate",
       company: "IBM",
       tag: "IBM",
@@ -451,6 +489,10 @@ export const seedContent: SiteContent = {
   caseStudies: [
     {
       slug: "zepto-aov",
+      navLabel: "Zepto AOV",
+      problem: "Free-delivery padding looks like basket growth, but most of it is need pulled forward.",
+      bet: "Smart Top-Up: a history-based restock nudge in the cart, shown only below the free-delivery threshold.",
+      result: "6–8% target AOV lift",
       domain: "Quick-Commerce",
       documents: [],
       tag: "Growth Strategy",
@@ -556,6 +598,10 @@ export const seedContent: SiteContent = {
     },
     {
       slug: "uber-find-my-ride",
+      navLabel: "Uber pickup",
+      problem: "Ambiguous pickups at office complexes and airports; riders end up phoning the driver.",
+      bet: "Reframe “85% report issues” into the roughly 27% with real coordination trouble, then build for that.",
+      result: "27% real friction · 36% switched",
       domain: "Urban Mobility",
       documents: [],
       tag: "User Research",
@@ -642,6 +688,10 @@ export const seedContent: SiteContent = {
     },
     {
       slug: "insurtech-support-ai",
+      navLabel: "InsurTech AI",
+      problem: "AI sits on top of broken plumbing: fragmented tools, siloed data, no layer that owns resolution.",
+      bet: "Copilot first, then autonomous actions, then proactive support. Trust before autonomy.",
+      result: "$47.8B market · 36-month roadmap",
       domain: "AI Systems",
       documents: [],
       tag: "AI Product Strategy",
@@ -728,6 +778,10 @@ export const seedContent: SiteContent = {
     },
     {
       slug: "nykaa-ux-teardown",
+      navLabel: "Nykaa UX",
+      problem: "Browse-by-category runs longer than search and clashes with how shoppers think about skincare.",
+      bet: "A concern-led entry point, plus ingredients that are explained rather than just listed.",
+      result: "2 paths · 1 mental-model gap",
       domain: "E-Commerce",
       documents: [],
       tag: "UX Research",
@@ -796,6 +850,10 @@ export const seedContent: SiteContent = {
     },
     {
       "slug": "irctc-booking-ux",
+      navLabel: "IRCTC audit",
+      problem: "The interface shows the railway's internal model, not the traveller's question: will I get a seat?",
+      bet: "Translate the jargon into plain language first; keep the codes as secondary text.",
+      result: "9 issues · 3 rated severity 4",
       "domain": "Rail Travel",
       "documents": [
         {
@@ -927,6 +985,10 @@ export const seedContent: SiteContent = {
     },
     {
       "slug": "vitafit-together",
+      navLabel: "VitaFit PRD",
+      problem: "Demand isn't the constraint, retention is. Motivation fades and nothing pulls users back.",
+      bet: "Squads for peer accountability and Instructor Circles for a personal link to a coach.",
+      result: "8% → 12% Day-30 target",
       "domain": "Fitness Tech",
       "documents": [
         {
@@ -1074,8 +1136,14 @@ export const seedContent: SiteContent = {
     },
   ],
   contact: {
-    heading: "Let's build something worth shipping.",
-    body: "Open to Senior Product / Program Manager roles and consulting engagements. Based in Bangalore, working comfortably across time zones.",
+    heading: "Need a player two?",
+    body: "I like hard businesses, complex products and measurable outcomes. Open to Product & Business Leader roles, plus selective consulting.",
+    playerOne: "Hiring team with a hard P&L or 0→1 bet",
+    playerTwo: [
+      { label: "Scale", value: "10x → 100x widget reach" },
+      { label: "Monetization", value: "CPC / CPV models" },
+      { label: "Stakeholders", value: "5 business lines" },
+    ],
     email: "sumesh.nair.05@gmail.com",
     linkedin: "https://www.linkedin.com/in/sumesh-s-a210b464",
     location: "Bangalore, India (IST)",

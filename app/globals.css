@@ -1,27 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --surface: #0c0c0f;
-  --surface-card: #121216;
-  --surface-container: #16161c;
-  --surface-container-high: #1c1c24;
-  --surface-container-highest: #23232d;
-  --border-subtle: #202027;
-  --border-card: #27272a;
-  --primary: #a78bfa;
-  --primary-container: #7c3aed;
-  --on-primary: #0a0012;
-  --text-primary: #fafafa;
-  --text-muted: #a1a1aa;
-  /* 4.8:1 on the lightest card surface (was #71717a at 3.5:1, failing AA) */
-  --text-tertiary: #8e8e9a;
-  --tertiary: #34d399;
+  /* "Operator" palette */
+  --void: #0a0b10;
+  --panel: #13151d;
+  --console: #181c26;
+  --stroke: #252b3b;
+  --ink: #f4f5f7;
+  --muted: #9ca3af;
+  --mint: #34d399;
+  --sky: #38bdf8;
+  --coral: #ff4d6d;
+  --violet: #a78bfa;
+  --gold: #facc15;
+
+  /* Legacy token names (admin UI, case-study pages) mapped onto the palette */
+  --background: var(--void);
+  --surface: var(--void);
+  --surface-card: var(--panel);
+  --surface-container: var(--console);
+  --surface-container-high: #1e2330;
+  --surface-container-highest: #252b3b;
+  --border-subtle: #1d2230;
+  --border-card: var(--stroke);
+  --primary: var(--sky);
+  --primary-container: #0ea5e9;
+  --on-primary: #0a0b10;
+  --text-primary: var(--ink);
+  --text-muted: var(--muted);
+  --text-tertiary: #8b93a3;
+  --tertiary: var(--mint);
   --danger: #ef4444;
   --outline: #334155;
-  --outline-variant: #27272a;
+  --outline-variant: #252b3b;
 
-  --font-geist-sans: 'Geist', system-ui, sans-serif;
+  --f-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Motion tokens: strong ease-out so UI responds instantly, then settles */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -29,6 +44,17 @@
 }
 
 @theme inline {
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-console: var(--console);
+  --color-stroke: var(--stroke);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-coral: var(--coral);
+  --color-violet: var(--violet);
+  --color-gold: var(--gold);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-card: var(--surface-card);
@@ -47,7 +73,9 @@
   --color-danger: var(--danger);
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
-  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-sans: var(--f-body);
+  --font-display: var(--f-display);
+  --font-mono: var(--f-mono);
 }
 
 * {
@@ -57,10 +85,13 @@
 /* Smooth scrolling is handled by Lenis (components/SmoothScroll.tsx).
    Native smooth scroll must stay off or the two stack and feel laggy. */
 html {
-  /* Anchored sections land 40px from the top. Each section already has its own
-     internal top padding, which clears the ~80px sticky nav. Lenis, Next and
+  /* Anchored sections land clear of the sticky mobile header (below lg) or
+     near the top edge (lg+, where the nav is a side rail). Lenis, Next and
      native anchors all read this one value. */
-  scroll-padding-top: 2.5rem;
+  scroll-padding-top: 5.5rem;
+}
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 2rem; }
 }
 html.lenis,
 html.lenis body {
@@ -84,7 +115,8 @@ html.lenis.lenis-smooth {
   p, li, blockquote {
     text-wrap: pretty;
   }
-  h2 {
+  h1, h2, h3, h4 {
+    font-family: var(--f-display);
     letter-spacing: -0.02em;
   }
 
@@ -127,7 +159,7 @@ html.lenis.lenis-smooth {
 body {
   background: var(--background);
   color: var(--text-primary);
-  font-family: var(--font-geist-sans);
+  font-family: var(--f-body);
 }
 
 ::-webkit-scrollbar { display: none; }
@@ -142,12 +174,12 @@ body {
 }
 .editable:hover {
   outline-color: var(--primary);
-  background: rgba(167, 139, 250, 0.06);
+  background: rgba(56, 189, 248, 0.07);
 }
 .editable:focus {
   outline: 1px solid var(--primary);
   outline-offset: 4px;
-  background: rgba(167, 139, 250, 0.08);
+  background: rgba(56, 189, 248, 0.10);
 }
 
 .admin-chip {
@@ -209,4 +241,23 @@ body {
     transform: none;
     transition: opacity 120ms ease;
   }
+}
+
+
+/* ---- View switcher: "30-second recruiter" vs "5-minute manager" ----
+   The whole page is always in the HTML (good for search and print); the
+   switch only hides blocks. Admins always see everything. */
+html[data-view="recruiter"] .mgr-only { display: none !important; }
+html:not([data-view="recruiter"]) .rec-only { display: none !important; }
+
+/* Impact tile / journey card detail reveal */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out);
+}
+.reveal[data-open="true"] { grid-template-rows: 1fr; }
+.reveal > div { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
 }

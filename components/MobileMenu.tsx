@@ -8,9 +8,11 @@ import DownloadLink from "@/components/DownloadLink";
 export default function MobileMenu({
   links,
   resumeUrl,
+  className = "md:hidden",
 }: {
-  links: readonly { label: string; href: string }[];
+  links: readonly { label: string; href: string; mgr?: boolean }[];
   resumeUrl: string;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -33,7 +35,7 @@ export default function MobileMenu({
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative md:hidden">
+    <div ref={rootRef} className={`relative ${className}`}>
       <button
         type="button"
         aria-expanded={open}
@@ -54,7 +56,7 @@ export default function MobileMenu({
       >
         <ul>
           {links.map((l) => (
-            <li key={l.href}>
+            <li key={l.href} className={l.mgr ? "mgr-only" : undefined}>
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}

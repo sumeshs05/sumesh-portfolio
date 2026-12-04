@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition, createElement } from "react";
 import { updateFieldAction } from "@/app/actions";
 
-type Tag = "span" | "div" | "p" | "h1" | "h2" | "h3" | "blockquote";
+type Tag = "span" | "div" | "p" | "h1" | "h2" | "h3" | "h4" | "blockquote";
 
 type Props = {
   value: string;

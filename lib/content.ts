@@ -115,6 +115,24 @@ function applyAirtribeCert<T extends { id: string; meta: string }>(item: T): T {
   return item;
 }
 
+/** If the saved certifications no longer contain the Airtribe card, add it
+ * back once (right after "What is Generative AI"). Recorded in
+ * `appliedUpdates`, so deleting it afterwards is respected. */
+const UPDATE_AIRTRIBE_CARD = "airtribe-cert-card-2026-12";
+
+function ensureAirtribeCard(
+  list: SiteContent["certifications"],
+  applied: boolean
+): SiteContent["certifications"] {
+  if (applied || list.some((c) => c.id === "cert-airtribe")) return list;
+  const card = seedContent.certifications.find((c) => c.id === "cert-airtribe");
+  if (!card) return list;
+  const at = list.findIndex((c) => c.id === "cert-genai");
+  const out = [...list];
+  out.splice(at >= 0 ? at + 1 : 0, 0, card);
+  return out;
+}
+
 function appendOnce(
   list: string[],
   additions: string[],
@@ -166,12 +184,15 @@ function withDefaults(content: SiteContent): SiteContent {
     projectsIntro: { ...seedContent.projectsIntro, ...content.projectsIntro },
     projects: content.projects ?? seedContent.projects,
     certificationsIntro: { ...seedContent.certificationsIntro, ...content.certificationsIntro },
-    certifications: withItemDefaults(
-      content.certifications,
-      seedContent.certifications,
-      { tagline: "" },
-      "id"
-    ).map(applyAirtribeCert),
+    certifications: ensureAirtribeCard(
+      withItemDefaults(
+        content.certifications,
+        seedContent.certifications,
+        { tagline: "" },
+        "id"
+      ).map(applyAirtribeCert),
+      (content.appliedUpdates ?? []).includes(UPDATE_AIRTRIBE_CARD)
+    ),
     caseStudiesIntro: { ...seedContent.caseStudiesIntro, ...content.caseStudiesIntro },
     caseStudies: withItemDefaults(
       caseStudiesWithAppended(content),
@@ -194,7 +215,7 @@ function withDefaults(content: SiteContent): SiteContent {
       AIRTRIBE_AI_SKILLS,
       (content.appliedUpdates ?? []).includes(UPDATE_AIRTRIBE)
     ),
-    appliedUpdates: Array.from(new Set([...(content.appliedUpdates ?? []), UPDATE_AIRTRIBE])),
+    appliedUpdates: Array.from(new Set([...(content.appliedUpdates ?? []), UPDATE_AIRTRIBE, UPDATE_AIRTRIBE_CARD])),
     aiTools: content.aiTools ?? seedContent.aiTools,
   };
 }
